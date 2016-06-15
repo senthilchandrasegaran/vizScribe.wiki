@@ -60,7 +60,7 @@ A representation of the transcript as a series of "speech events" on a timeline,
 ![timeline](./images/trans_timeline.png)
 
 
-And finally, a word cloud view that is generated from the whole transcript. 
+And finally, a word cloud view that is generated from the whole transcript.
 Individual words are scaled according to the number of times they occur in the transcript.
 
 <img src="./images/wordcloud.png" alt="wordcloud" style="width: 250px;"/>
