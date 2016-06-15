@@ -38,7 +38,7 @@ node app.js
 
 Launch the Chrome browser, type ` localhost:3000 ` into the address bar.
 The page that loads will look somewhat like this:
-![upload image](./images/upload.png)
+![upload page](https://github.com/senthilchandrasegaran/vizScribe/wiki/images/upload.png)
 
 Upload the video and transcript as requested, and click on the link
 below to continue.
