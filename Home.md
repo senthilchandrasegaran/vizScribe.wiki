@@ -53,7 +53,7 @@ Apart from the video, you will see 3 main views at this point.
 
 The transcript view:
 
-<img src="https://github.com/senthilchandrasegaran/vizScribe/wiki/images/transcript.png" alt="transcript" width=350px/>
+<img src="https://github.com/senthilchandrasegaran/vizScribe/wiki/images/transcript.png" alt="transcript" width=450px/>
 
 A representation of the transcript as a series of "speech events" on a timeline, color-coded by speaker (see the corresponding colors on the transcript view above).
 
@@ -63,7 +63,7 @@ A representation of the transcript as a series of "speech events" on a timeline,
 And finally, a word cloud view that is generated from the whole transcript.
 Individual words are scaled according to the number of times they occur in the transcript.
 
-<img src="https://github.com/senthilchandrasegaran/vizScribe/wiki/images/wordcloud.png" alt="wordcloud" width="250"/>
+<img src="https://github.com/senthilchandrasegaran/vizScribe/wiki/images/wordcloud.png" alt="wordcloud" width=300px/>
 
 ### Links between views
 All the above visualizations are interlinked; i.e. you can click on one
