@@ -46,24 +46,24 @@ below to continue.
 
 The page should direct you to a view of your video and transcript that
 looks somewhat like this:
-![minimal interface](./images/vizscribe_minimal.png)
+![minimal interface](https://github.com/senthilchandrasegaran/vizScribe/wiki/images/vizscribe_minimal.png)
 
 ## Exploring the visualizations
 Apart from the video, you will see 3 main views at this point.
 
 The transcript view:
 
-<img src="./images/transcript.png" alt="transcript" style="width: 350px;"/>
+<img src="https://github.com/senthilchandrasegaran/vizScribe/wiki/images/transcript.png" alt="transcript" style="width: 350px;"/>
 
 A representation of the transcript as a series of "speech events" on a timeline, color-coded by speaker (see the corresponding colors on the transcript view above).
 
-![timeline](./images/trans_timeline.png)
+![timeline](https://github.com/senthilchandrasegaran/vizScribe/wiki/images/trans_timeline.png)
 
 
 And finally, a word cloud view that is generated from the whole transcript.
 Individual words are scaled according to the number of times they occur in the transcript.
 
-<img src="./images/wordcloud.png" alt="wordcloud" style="width: 250px;"/>
+<img src="https://github.com/senthilchandrasegaran/vizScribe/wiki/images/wordcloud.png" alt="wordcloud" style="width: 250px;"/>
 
 ### Links between views
 All the above visualizations are interlinked; i.e. you can click on one
@@ -72,27 +72,27 @@ the transcript scrolls to the corresponding utterance.
 
 Alternately, you can also `[ctrl-click]` a line on the transcript for the video to skip to the corresponding time.
 
-![timeline interaction](./images/timeline_interaction.png)
+![timeline interaction](https://github.com/senthilchandrasegaran/vizScribe/wiki/images/timeline_interaction.png)
 
 
 Hovering on, or selecting a word on the word cloud highlights all its occurrences on the transcript and the speech timeline views:
 
-![word cloud interaction](./images/wordcloud_interaction.png)
+![word cloud interaction](https://github.com/senthilchandrasegaran/vizScribe/wiki/images/wordcloud_interaction.png)
 
 ### Filtering the Word Cloud
 The word cloud's default data is the entirety of the transcript. However, you can `[ctrl-click]` a speaker's speech timeline, and the word cloud will now only show the words spoken by that person.
 
-![word cloud speaker](./images/wordcloud_speaker.png)
+![word cloud speaker](https://github.com/senthilchandrasegaran/vizScribe/wiki/images/wordcloud_speaker.png)
 
 
 You can also select a block of text in the transcript, and the word cloud will update according to the selection.
 
-![word cloud selection](./images/wordcloud_selection.png)
+![word cloud selection](https://github.com/senthilchandrasegaran/vizScribe/wiki/images/wordcloud_selection.png)
 
 You can also pull up a "keyword in context" view, or concordance view: `[ctrl-click]` a word in the word cloud to pull up a view of the words immediately preceding and succeeding the selected word.
 This can give some idea of the _context_ in which the word has been used.
 
-![concordance](./images/kwic.png)
+![concordance](https://github.com/senthilchandrasegaran/vizScribe/wiki/images/kwic.png)
 
 Finally, right-click on a word to remove it from the word cloud. At the moment, this action cannot be undone, so try it at your own risk!
 
