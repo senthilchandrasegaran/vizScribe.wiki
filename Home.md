@@ -53,7 +53,7 @@ Apart from the video, you will see 3 main views at this point.
 
 The transcript view:
 
-<img src="https://github.com/senthilchandrasegaran/vizScribe/wiki/images/transcript.png" alt="transcript" style="width: 350px;"/>
+<img src="https://github.com/senthilchandrasegaran/vizScribe/wiki/images/transcript.png" alt="transcript" width=350px/>
 
 A representation of the transcript as a series of "speech events" on a timeline, color-coded by speaker (see the corresponding colors on the transcript view above).
 
