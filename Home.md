@@ -63,7 +63,7 @@ A representation of the transcript as a series of "speech events" on a timeline,
 And finally, a word cloud view that is generated from the whole transcript.
 Individual words are scaled according to the number of times they occur in the transcript.
 
-<img src="https://github.com/senthilchandrasegaran/vizScribe/wiki/images/wordcloud.png" alt="wordcloud" style="width: 250px;"/>
+<img src="https://github.com/senthilchandrasegaran/vizScribe/wiki/images/wordcloud.png" alt="wordcloud" width="250"/>
 
 ### Links between views
 All the above visualizations are interlinked; i.e. you can click on one
