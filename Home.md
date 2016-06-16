@@ -18,7 +18,7 @@ This installs all required modules.
 Before running VizScribe, you need to have the following data:
 1. A video file (mp4 format)
 2. A corresponding transcript file with timestamps.
-   The formatting of the transcript should be:
+   The format of the transcript should be:
 
 ```
    start time,end time,speaker,dialog
@@ -62,6 +62,7 @@ A representation of the transcript as a series of "speech events" on a timeline,
 
 And finally, a word cloud view that is generated from the whole transcript.
 Individual words are scaled according to the number of times they occur in the transcript.
+The code used for the word cloud uses Jason Davies' excellent [d3-cloud](https://github.com/jasondavies/d3-cloud) code.
 
 <img src="https://github.com/senthilchandrasegaran/vizScribe/wiki/images/wordcloud.png" alt="wordcloud" style="width: 250px;"/>
 
@@ -98,9 +99,23 @@ Finally, right-click on a word to remove it from the word cloud. At the moment, 
 
 ## Coding
 As a protocol analyst, you may want to identify certain kinds of behavior or speech and categorize it as such.
+To create such categorizations or "codes", as they are called, select the "Add/Edit" tab under the "Code" section.
+Type in your codes, one on each consecutive line, and go back to the "View" tab. 
+Each code will now show a corresponding color next to it.
 
-(To be Completed)
+On the transcript, select a block of text that you need to code,
+`right-click` the mouse to show the list of codes, and assign the
+relevant code to the selected text.
 
+![code](https://github.com/senthilchandrasegaran/vizScribe/wiki/images/code.png)
+
+A "code timeline" now appears under the speech events timeline, showing the speech events assigned to the code.
+To see the text assigned to a particular code, `ctrl-click` a code timeline item.
+This will also filter the word cloud to show only the words assigned to that code.
+
+[coded timeline]((https://github.com/senthilchandrasegaran/vizScribe/wiki/images/coded_timeline.png)
+
+[Next: Adding custom timelines >>](https://github.com/senthilchandrasegaran/vizScribe/wiki/custom-sensordata)
 
 
 
