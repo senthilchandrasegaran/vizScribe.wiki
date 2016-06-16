@@ -99,7 +99,7 @@ var activityRects = activitySVG.selectAll("rect")
 
 We can see above how the `d.fillOpacity` attribute is directly mapped to the opacity of the `rect` element, which is what gives us the timeline below:
 
-![activity rects]((https://github.com/senthilchandrasegaran/vizScribe/wiki/images/activityrects.png)
+![activity rects](https://github.com/senthilchandrasegaran/vizScribe/wiki/images/activityrects.png)
 
 If you are familiar with D3, you can change the mapping above, to, say, map the activity levels to heights of the `rect` elements, or map it to a `path` element:
 
@@ -108,7 +108,7 @@ If you are familiar with D3, you can change the mapping above, to, say, map the 
 ```
 
 In which case you would get an activity timeline that looks more like this:
-![activity area]((https://github.com/senthilchandrasegaran/vizScribe/wiki/images/continuous_timeseries.png)
+![activity area](https://github.com/senthilchandrasegaran/vizScribe/wiki/images/continuous_timeseries.png)
 
 
 Interactions are added through the `.on('mouseover')` or `.on('click')` events:
