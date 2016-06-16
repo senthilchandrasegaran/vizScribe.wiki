@@ -127,8 +127,5 @@ You can experiment with different timelines to choose one that most appropriatel
 
 Next, we shall delve deeper into the code to see how we might add more timelines to the visualization.
 
-[Next: Adding new timeline visualizations>>](https://github.com/senthilchandrasegaran/vizScribe/wiki/Adding-Timeline-Visualizations)
-
-
-
+[Next: Adding new timeline visualizations>>](https://github.com/senthilchandrasegaran/vizScribe/wiki/Add-New-Timeline-Visualizations)
 
