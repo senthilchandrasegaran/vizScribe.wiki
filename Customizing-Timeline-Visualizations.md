@@ -6,7 +6,7 @@ back to the 'uploading data' page:
 Now we have already seen how to prepare and upload the video and time-stamped transcripts.
 Let us say that in addition to this data, we have equipped all subjects
 with activity sensors. These could very well be commercially-available
-fitness trackers (such as Fitbit, Jawbone, etc.), accelerometer data
+fitness trackers (such as Fitbit or Jawbone), accelerometer data
 from the subjects' smartphones, or as in this case, using wearable
 [sociometric badges](http://hd.media.mit.edu/badges/).
 
