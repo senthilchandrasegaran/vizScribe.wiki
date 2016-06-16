@@ -42,7 +42,7 @@ you can see the activity it corresponds to.
 At the same time, the transcript also scrolls to the corresponding
 timestamp.
 
-![activity timeline]((https://github.com/senthilchandrasegaran/vizScribe/wiki/images/activity_timeline.png)
+![activity timeline](https://github.com/senthilchandrasegaran/vizScribe/wiki/images/activity_timeline.png)
 
 
 In the image above, we can see that the activity corresponds to one of the subjects getting up from his chair.
