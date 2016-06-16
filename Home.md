@@ -46,25 +46,36 @@ below to continue.
 
 The page should direct you to a view of your video and transcript that
 looks somewhat like this:
-![minimal interface](https://github.com/senthilchandrasegaran/vizScribe/wiki/images/vizscribe_minimal.png)
+![minimal interface](https://github.com/senthilchandrasegaran/vizScribe/wiki/images/minimal_interface.png)
 
 ## Exploring the visualizations
+The visualizations that you can see are interactive, and linked to each other.
+Let's take a closer look at the views, how they link to each other, and the possible interactions with these views.
+
+### The views
 Apart from the video, you will see 3 main views at this point.
 
-The transcript view:
+1. **The transcript view:**
+   An interactive view of the transcript, with color-coded identifiers
+   for each speaker.
 
-<img src="https://github.com/senthilchandrasegaran/vizScribe/wiki/images/transcript.png" alt="transcript" width=450px/>
+   <img src="https://github.com/senthilchandrasegaran/vizScribe/wiki/images/transcript.png" alt="transcript" width=450px/>
 
-A representation of the transcript as a series of "speech events" on a timeline, color-coded by speaker (see the corresponding colors on the transcript view above).
+2. **The interactive speech timeline view:**
+   A representation of the transcript as a series of "speech events" on
+   a timeline, color-coded by speaker (see the corresponding colors on
+   the transcript view above).
 
-![timeline](https://github.com/senthilchandrasegaran/vizScribe/wiki/images/trans_timeline.png)
+   ![timeline](https://github.com/senthilchandrasegaran/vizScribe/wiki/images/trans_timeline.png)
 
 
-And finally, a word cloud view that is generated from the whole transcript.
-Individual words are scaled according to the number of times they occur in the transcript.
-The code used for the word cloud uses Jason Davies' excellent [d3-cloud](https://github.com/jasondavies/d3-cloud) code.
+3. **The interactive word cloud view**
+   And finally, a word cloud view that is generated from the whole transcript.
+   Individual words are scaled according to the number of times they occur in the transcript.
+   The code used for the word cloud uses Jason Davies' excellent [**d3-cloud**](https://github.com/jasondavies/d3-cloud) code.
 
-<img src="https://github.com/senthilchandrasegaran/vizScribe/wiki/images/wordcloud.png" alt="wordcloud" width=300px/>
+   <img src="https://github.com/senthilchandrasegaran/vizScribe/wiki/images/wordcloud.png" alt="wordcloud" width=300px/>
+
 
 ### Links between views
 All the above visualizations are interlinked; i.e. you can click on one
@@ -113,9 +124,9 @@ A "code timeline" now appears under the speech events timeline, showing the spee
 To see the text assigned to a particular code, `ctrl-click` a code timeline item.
 This will also filter the word cloud to show only the words assigned to that code.
 
-[coded timeline]((https://github.com/senthilchandrasegaran/vizScribe/wiki/images/coded_timeline.png)
+[coded timeline](https://github.com/senthilchandrasegaran/vizScribe/wiki/images/code_timeline.png)
 
-[Next: Adding custom timelines >>](https://github.com/senthilchandrasegaran/vizScribe/wiki/custom-sensordata)
+[Next: Adding custom timelines>>](https://github.com/senthilchandrasegaran/vizScribe/wiki/Adding-Timeline-Visualizations)
 
 
 
