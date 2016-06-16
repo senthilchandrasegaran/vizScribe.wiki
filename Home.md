@@ -124,9 +124,9 @@ A "code timeline" now appears under the speech events timeline, showing the spee
 To see the text assigned to a particular code, `ctrl-click` a code timeline item.
 This will also filter the word cloud to show only the words assigned to that code.
 
-[coded timeline](https://github.com/senthilchandrasegaran/vizScribe/wiki/images/code_timeline.png)
+![coded timeline](https://github.com/senthilchandrasegaran/vizScribe/wiki/images/code_timeline.png)
 
-[Next: Adding custom timelines>>](https://github.com/senthilchandrasegaran/vizScribe/wiki/Adding-Timeline-Visualizations)
+[Next: Customizing timeline visualizations>>](https://github.com/senthilchandrasegaran/vizScribe/wiki/Customizing-Timeline-Visualizations)
 
 
 
