@@ -10,7 +10,7 @@ This is because it entails the following:
 
 Before we get into details, let us take a look at the code organization:
 
-<img src="https://github.com/senthilchandrasegaran/vizScribe/wiki/images/structure.png" alt="framework structure" width=450px/>
+<img src="https://github.com/senthilchandrasegaran/vizScribe/wiki/images/code_structure.png" alt="framework structure" width=450px/>
 
 In adding a new timeline visualization, we will step through all necessary components of the code in the order mentioned above.
 
