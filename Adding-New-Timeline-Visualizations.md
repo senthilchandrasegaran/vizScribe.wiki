@@ -1,3 +1,6 @@
+**IMPORTANT:**
+Before delving into this page, we recommend that you spend some time going through the sections on [installing and running VizScribe](https://github.com/senthilchandrasegaran/vizScribe/wiki) and [customizing timeline visualizations](https://github.com/senthilchandrasegaran/vizScribe/wiki/Customizing-Timeline-Visualizations).
+
 Adding new timeline visualizations are more involved than editing
 existing timeline visualizations.
 This is because it entails the following:
@@ -246,8 +249,10 @@ window.onload = function(){
                 var $newDataSeriesScrubberProgress = $("#newDataSeriesScrubber");
                 newDataSeriesOffsetMargin =
                     $("#newDataSeries").height() +
-                    parseFloat($("#newDataSeries").css("border-top-width").split("px")[0]) +
-                    parseFloat($("#newDataSeries").css("border-bottom-width").split("px")[0]);
+                    parseFloat($("#newDataSeries")
+                        .css("border-top-width").split("px")[0]) +
+                    parseFloat($("#newDataSeries")
+                        .css("border-bottom-width").split("px")[0]);
                 $newDataSeriesScrubberProgress.css({"margin-top": 0-actOffsetMargin});
 
                 vidPlayer.on('timeupdate', function (e) {
@@ -302,6 +307,209 @@ window.onload = function(){
 
 ### 3.3 Editing (a copy of) `newDataViz.js`
 
-Description goes here
+Finally, we reach the function where we determine _how to show_ the new
+dataset.
+To do this, first navigate to the folder
+`public/javascripts/timelineViz` and make a copy of the file
+`newDataViz.js`.
+Rename the copy to a meaningful name (indicative of your dataset) and
+open it.
 
+The file contains one function, `newDataViz`, which is called in
+`main.js` (see above).
+The function takes three arguments: `newData`, the data itself, which
+i in the form of a string, `player` which is the video player object,
+and `transGraphData`, which is the transcript visualization data.
+We need these last two arguments to link the new visualization to the
+video timeline and the transcript timeline.
 
+We first convert the data from a string to an array (`newDataArray`).
+Each row in this array has to have _at least_ the following information:
+a timestamp, a speaker identifier (consistent with the remaining
+time-sequence data), and a data value corresponding to the timestamp and
+speaker.
+
+```javascript
+function newDataViz(newData, player, transGraphData){
+  var newDataArray = newData.split("\n");
+  var numSpeakers = newDataArray[0].split(",").length - 1;
+  var speakerList = newDataArray[0]
+                      .split(",")
+                      .slice(1, newDataArray[0].length-1);
+```
+
+Once the data is formatted into a proper array and the speakers are
+identified, we need to generate visuals.
+We first establish the dimensions of the visualization. This
+visualization is in the form of a scalable vector graphics, or SVG file,
+identified here by the variable `newDataSVG`.
+D3 has excellent functions to handle such data mapping using its
+built-in _domain_ and _range_ functionality.
+We map the time duration to the width of the visualization, and the
+number of speakers/subjects to the height.
+
+```javascript
+  // generate visuals
+  d3.select("#newDataSeriesContent").selectAll("svg").remove();
+  var newDataW = $("#newDataSeriesContent").width()-2;
+  var newDataH = $("#newDataSeries").height()-2;
+
+  var newDataSVG = d3.select("#newDataSeriesContent").append("svg")
+                     .attr("width", newDataW)
+                     .attr("height", newDataH)
+                     .style({"border" : "1px solid #d0d0d0"});
+  var newDataScaleX = d3.scale.linear()
+                        .domain([0, videoLenSec])
+                        .range([0, newDataW]);
+  var newDataScaleY = d3.scale.linear()
+                        .domain([0, numSpeakers])
+                        .range([0, newDataH]);
+  var newDatascalesp = d3.scale.linear()
+                         .domain([0,1])
+                         .range([0, newDataH/numSpeakers]);
+```
+We then create an array of data objects from the data Array, mapping
+various data attributes to their visual attributes.
+In this case, the data attributes are being mapped to the locations,
+dimensions, and color of D3's `rect` element, so the data array will
+have appropriate attributes.
+
+```javascript
+  var newPlotData = [];
+
+  for (speakerIndex=0; speakerIndex<numSpeakers; speakerIndex++){
+    var prevTime = 0;
+    for (var i=1; i<newDataArray.length; i++){
+      var spRow = newDataArray[i].split(",");
+      if (spRow.length > 1){
+        var d = {};
+        var timeStampSec = hmsToSec(spRow[0]);
+        d.x = newDataScaleX(timeStampSec);
+        d.width = 2;
+        d.height = newDataScaleY(spRow[speakerIndex+1]);
+        d.y = newDataScaleY(numSpeakers-speakerIndex) - d.height;
+        d.y0 = newDataScaleY(numSpeakers-speakerIndex-1);
+        d.timeStamp = timeStampSec;
+        d.speaker = speakerList[speakerIndex];
+        d.dataValue = parseFloat(spRow[speakerIndex+1]);
+        d.fillColor = speakerColors[speakerIndex];
+        newPlotData.push(d);
+        prevTime = timeStampSec;
+      }
+    }
+  }
+```
+
+We then need to establish how this visualization will interact with the
+dataset.
+A useful interaction is to display a tooltip on mouseover.
+We first define this tooltip:
+
+```javascript
+  var newDataTip = d3.tip()
+                    .attr('class', 'd3-tip')
+                    .direction('s');
+  newDataSVG.call(newDataTip);
+```
+
+We then go through the data object array and create D3 `rect` objects
+for each element in the array.
+
+```javascript
+  var newDataRects = newDataSVG.selectAll("rect")
+        .data(newPlotData)
+        .enter()
+        .append("rect")
+        .attr("x", function(d){return d.x;})
+        .attr("y", function(d){return d.y;})
+        .attr("width", function(d){return d.width;})
+        .attr("height", function(d){return d.height;})
+        .attr("fill", function(d){return d.fillColor;})
+        .attr("z-index", "10")
+```
+
+This isn't over yet! Note the absence of the semicolon at the end of the line.
+While creating each `rect` object, let's add interaction behaviors as well.
+In this case, we highlight the element on which the mouse hovers, and show the tooltip.
+On mouseout, the original appearance is restored to the `rect` element and the tooltip is hidden.
+
+```javascript
+        /* Show tooltip on mouseover */
+        .on('mouseover', function(d){
+          d3.select(this).attr('height', newDataScaleY(1));
+          d3.select(this).attr('width', 2);
+          d3.select(this).attr('y', d.y0);
+          d3.select(this).attr('fill', greenHighlight);
+          d3.select(this).attr('fill-opacity', 1);
+          newDataTip.html(d.speaker + ": " + d.dataValue).show();
+        })
+        /* hide tooltip on mouseout */
+        .on('mouseout', function(d){
+          d3.select(this).attr('height', d.height);
+          d3.select(this).attr('width', d.width);
+          d3.select(this).attr('y', d.y);
+          d3.select(this)
+            .attr("fill", function(d){
+              return d.fillColor;
+            })
+            .attr("fill-opacity", function(d){
+              return d.fillOpacity;
+            })
+          newDataTip.hide();
+        })
+```
+
+Again, the statement is not over! We still need to define what happens
+if the user "clicks" on a `rect` element.
+In this case, we skip the video to the corresponding timestamp, and
+scroll the transcript to the dialog uttered closest to the timestamp.
+
+```javascript
+        /* On mouse click, skip video to corresponding time and
+         * scroll transcript to corresponding speech event */
+        .on('click', function(d){
+          player.currentTime(d.timeStamp);
+          for (var i=0; i<transGraphData.length-1; i++){
+            var tObj = transGraphData[i];
+            var tObjNext = transGraphData[i+1];
+            if (d.timeStamp >= tObj.timeStamp &&
+                d.timeStamp <= tObjNext.timeStamp){
+              transGraphIndex = i+1;
+              var scrollIndex = 0;
+              if (i > 10 ||
+                  i < transGraphData.length-10){
+                scrollIndex = i-10;
+              } else {
+                scrollIndex = 0;
+              }
+              var transScrollItem = $('#transTable tr')
+                                        .eq(scrollIndex)
+                                        .children().last();
+              var transClickItem = $('#transTable tr')
+                                        .eq(transGraphIndex)
+                                        .children().last();
+              transClickItem.addClass('hoverHighlight')
+                            .delay(2000)
+                            .removeClass('hoverHighlight',
+                                         {duration:500});
+              // this small snippet below to scroll the transcript to
+              // show the line corresponding to the item selected in
+              // transgraph
+              $('#transContent').scrollTo($(transScrollItem),
+                                          {duration: 'slow',
+                                           transition: 'ease-in-out'});
+            }
+          }
+        });
+} /* END OF FUNCTION */
+```
+
+That's it! Remember to have variable names that are consistent with the
+rest of the code.
+You are ready to test the new dataset visualization. Don't be afraid to
+experiment with different D3 representations.
+This may also be a good time for you to revisit the Wiki page on [customizing timeline visualizations](https://github.com/senthilchandrasegaran/vizScribe/wiki/Customizing-Timeline-Visualizations).
+
+**IMPORTANT!**
+
+Make sure you add this file as a source in `main.html`.

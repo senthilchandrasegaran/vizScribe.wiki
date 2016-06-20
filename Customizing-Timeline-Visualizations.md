@@ -1,4 +1,5 @@
-Now that you're familiar with the base features of VizScribe, let's go
+Now that you're familiar with the [base features of
+VizScribe](https://github.com/senthilchandrasegaran/vizScribe/wiki), let's go
 back to the 'uploading data' page:
 
 ![upload page](https://github.com/senthilchandrasegaran/vizScribe/wiki/images/upload_activitylog.png)
