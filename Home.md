@@ -10,8 +10,9 @@ This Wiki currently has three sections, with instructions on:
 For best results, please use these instructions in sequence.
 
 ## Installation
-VizScribe's server uses the [Node.js](https://nodejs.org/) runtime, so it needs to be installed first.
-1. Make sure [Node.js](https://nodejs.org/) is installed on your system
+VizScribe's server uses the [Node.js](https://nodejs.org/) runtime, so it needs to be installed first, in order to install all related libraries.
+
+1. Make sure Node.js is installed on your system
 2. Download the source code or clone the repository for VizScribe
 3. On the Node.js Command Prompt (for Windows) or Terminal (for OS X), navigate to the main folder (the one that contains the file `app.js`) and type in:
 ```javascript
