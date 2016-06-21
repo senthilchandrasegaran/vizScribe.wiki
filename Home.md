@@ -14,12 +14,16 @@ For best results, please use these instructions in sequence.
 VizScribe's server uses the [Node.js](https://nodejs.org/) runtime, so it needs to be installed first, in order to install all related libraries.
 
 1. Make sure Node.js is installed on your system
-2. Download the source code or clone the repository for VizScribe
+2. Download the source code [as a zip file](https://github.com/senthilchandrasegaran/vizScribe/archive/master.zip) or clone the repository for VizScribe by typing the following command on the terminal:
+ 
+   ```shell
+   $ git clone https://github.com/senthilchandrasegaran/vizScribe.git
+   ```
 3. On the Node.js Command Prompt (for Windows) or Terminal (for OS X), navigate to the main folder (the one that contains the file `app.js`) and type in:
 
-```javascript
-   npm install
-```
+   ```shell
+   $ npm install
+   ```
 
 This installs all required modules.
 
@@ -40,9 +44,9 @@ There are other time-sequenced data that you can upload and link, but
 the video and transcript are essential.
 
 On the Node.js command prompt or Terminal, navigate to the main folder (the one containing app.js).
-Type in the command:
-```javascript
-node app.js
+At the prompt, type in the command:
+```shell
+$ node app.js
 ```
 
 Launch the Chrome browser, type ` localhost:3000 ` into the address bar.
