@@ -3,10 +3,9 @@ VizScribe is a browser-based framework designed to aid protocol analysis (unders
 VizScribe is currently tested to run on Google Chrome, on Windows and OS
 X systems.
 This Wiki currently has three sections, with instructions on:
+
 1. [Installing and running VizScribe](https://github.com/senthilchandrasegaran/vizScribe/wiki#installation)
-
 2. [Customizing timeline visualizations](https://github.com/senthilchandrasegaran/vizScribe/wiki/Customizing-Timeline-Visualizations), and
-
 3. [Adding new timeline visualizations](https://github.com/senthilchandrasegaran/vizScribe/wiki/Adding-New-Timeline-Visualizations)
 
 For best results, please use these instructions in sequence.
@@ -15,9 +14,7 @@ For best results, please use these instructions in sequence.
 VizScribe's server uses the [Node.js](https://nodejs.org/) runtime, so it needs to be installed first, in order to install all related libraries.
 
 1. Make sure Node.js is installed on your system
-
 2. Download the source code or clone the repository for VizScribe
-
 3. On the Node.js Command Prompt (for Windows) or Terminal (for OS X), navigate to the main folder (the one that contains the file `app.js`) and type in:
 
 ```javascript
