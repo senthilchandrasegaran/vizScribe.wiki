@@ -5,8 +5,8 @@ X systems.
 This Wiki currently has three sections, with instructions on:
 
 1. [Installing and running VizScribe](https://github.com/senthilchandrasegaran/vizScribe/wiki#installation)
-2. [Customizing timeline visualizations](https://github.com/senthilchandrasegaran/vizScribe/wiki/Customizing-Timeline-Visualizations), and
-3. [Adding new timeline visualizations](https://github.com/senthilchandrasegaran/vizScribe/wiki/Adding-New-Timeline-Visualizations)
+2. [Customizing timeline views](https://github.com/senthilchandrasegaran/vizScribe/wiki/Customizing-Timeline-Visualizations), and
+3. [Adding new timeline views](https://github.com/senthilchandrasegaran/vizScribe/wiki/Adding-New-Timeline-Visualizations)
 
 For best results, please use these instructions in sequence.
 
