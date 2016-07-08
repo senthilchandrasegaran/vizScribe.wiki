@@ -1,4 +1,4 @@
-#### Contributors
+#### Contributors  
 This framework is authored by:
 
 **Senthil Chandrasegaran**                 
@@ -27,8 +27,7 @@ Department of Computer Science
 College of Information Studies  
 University of Maryland, College Park.  
 
-and   
-[**Karthik Ramani**](https://engineering.purdue.edu/~ramani/)  
+and [**Karthik Ramani**](https://engineering.purdue.edu/~ramani/)  
 Donald W Feddersen Professor of Mechanical Engineering  
 Professor of Electrical and Computer Engineering (by Courtesy)  
 Purdue University, West Lafayette.  
