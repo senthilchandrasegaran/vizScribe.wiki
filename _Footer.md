@@ -1,6 +1,5 @@
 #### Contributors  
-This framework is authored by:
-
+Creators: 
 **Senthil Chandrasegaran**                 
 Postdoctoral Scholar                   
 College of Information Studies         
@@ -11,7 +10,7 @@ Ph.D. Student
 Department of Computer Science  
 University of Maryland, College Park    
 
-and advised by:  
+Advisors:  
 [**Lorraine Kisselburgh**](https://www.cerias.purdue.edu/site/people/faculty/view/832)  
 CERIAS and the Burton Morgan Center for Entrepreneurship  
 Purdue University, West Lafayette.  
@@ -27,7 +26,7 @@ Department of Computer Science
 College of Information Studies  
 University of Maryland, College Park.  
 
-and [**Karthik Ramani**](https://engineering.purdue.edu/~ramani/)  
+[**Karthik Ramani**](https://engineering.purdue.edu/~ramani/)  
 Donald W Feddersen Professor of Mechanical Engineering  
 Professor of Electrical and Computer Engineering (by Courtesy)  
 Purdue University, West Lafayette.  
