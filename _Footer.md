@@ -34,4 +34,4 @@ Purdue University, West Lafayette.
 #### Acknowledgements
 This project is funded partly by the U.S. National Science Foundation under grants IIS-1227639, IIS-1249229, IIS-1253863, 1422341, and IIS-153953, and partly by the Donald W. Feddersen Chair at the School of Mechanical Engineering at Purdue.
 
-Released under [BSD license](https://opensource.org/licenses/BSD-3-Clause). Copyright 2016 Senthil Chandrasegaran, Sriram Karthik Badam.
+Released under [BSD license](https://opensource.org/licenses/BSD-3-Clause). Copyright 2016 [Senthil Chandrasegaran](https://github.com/senthilchandrasegaran), [Sriram Karthik Badam](https://github.com/karthikbadam).
